@@ -1,0 +1,67 @@
+<html>
+
+<head>
+    <h1>EECS 348 Lab Three Practice Two</h1>
+</head>
+
+
+<style>
+    #paragraph {
+        border-style: solid;
+        border-width: 5px;
+    }
+</style>
+
+<body>
+    <div id="paragraph">
+
+
+        iowfvwrlfjwfw'pfw'l fjwpfjw'fwfkwfw.
+
+    </div>
+
+    <!-- <script type="text/javascript" src="functions.js"></script> -->
+    Border R(0-255): <input type="text" id="border_R" value=""> <br>
+    Border G(0-255): <input type="text" id="border_G" value=""> <br>
+    Border B(0-255): <input type="text" id="border_B" value=""> <br>
+    Border Width: <input type="text" id="border_width" value=""> <br>
+    Background R(0-255): <input type="text" id="bg_R" value=""> <br>
+    Background G(0-255): <input type="text" id="bg_G" value=""> <br>
+    Background B(0-255): <input type="text" id="bg_B" value=""> <br>
+    <button onclick="alert_paragraph_color()">Change the color!</button> <br>
+    <script>
+        function alert_paragraph_color() {
+            // Get input values and parse as numbers
+            let rB = parseInt(document.getElementById('border_R').value) || 0;
+            let gB = parseInt(document.getElementById('border_G').value) || 0;
+            let bB = parseInt(document.getElementById('border_B').value) || 0;
+            let borderWidth = document.getElementById('border_width').value || "5";
+            let rBg = parseInt(document.getElementById('bg_R').value) || 255;
+            let gBg = parseInt(document.getElementById('bg_G').value) || 255;
+            let bBg = parseInt(document.getElementById('bg_B').value) || 255;
+
+            // Clamp values between 0 and 255
+            rB = Math.min(Math.max(rB, 0), 255);
+            gB = Math.min(Math.max(gB, 0), 255);
+            bB = Math.min(Math.max(bB, 0), 255);
+            rBg = Math.min(Math.max(rBg, 0), 255);
+            gBg = Math.min(Math.max(gBg, 0), 255);
+            bBg = Math.min(Math.max(bBg, 0), 255);
+
+            // Build CSS color strings
+            let borderColor = `rgb(${rB}, ${gB}, ${bB})`;
+            let backgroundColor = `rgb(${rBg}, ${gBg}, ${bBg})`;
+
+            // Apply styles to the div
+            let para = document.getElementById('paragraph');
+            para.style.borderColor = borderColor;
+            para.style.borderWidth = borderWidth + "px";
+            para.style.backgroundColor = backgroundColor;
+
+            // Optional alert to confirm
+            alert(`Border color set to ${borderColor} with width ${borderWidth}px\nBackground color set to ${backgroundColor}`);
+        }
+    </script>
+</body>
+
+</html>
